@@ -1,0 +1,1210 @@
+{
+  "version": "v4-fixed5",
+  "updated": "2026-08-25",
+  "probes": {
+    "base": "x\n\n",
+    "set": {
+      "zh_rare": "饕餮魑魅魍魉貔貅麒麟猢狲觊觎踟躇踌躅龘齉爨",
+      "digits": "1234567890123456789012345678901234567890",
+      "ka": "საქართველო არის ქვეყანა კავკასიაში ძველი ისტორიით",
+      "am": "ኢትዮጵያ በአፍሪካ ቀንድ የምትገኝ ጥንታዊ ሀገር ናት",
+      "km": "ព្រះរាជាណាចក្រកម្ពុជាជាប្រទេសនៅអាស៊ីអាគ្នេយ៍"
+    },
+    "order": [
+      "zh_rare",
+      "digits",
+      "ka",
+      "am",
+      "km"
+    ],
+    "relative_note": "识别使用固定 5 维，指纹为「各维 pt 减去基准维 pt」的相对向量。基准维为 order[0]（zh_rare）。相对化消除了模板开销与 system prompt 注入的影响，故无需 BASE 锚点。该 5 维组合由全库穷举得出：最小两两 L∞ 距离 = 7。"
+  },
+  "families": [
+    {
+      "id": "openai/o200k",
+      "vendor": "OpenAI",
+      "label": "OpenAI o200k_base",
+      "fp": [
+        39,
+        14,
+        14,
+        60,
+        26
+      ],
+      "candidates": [
+        "GPT-4o",
+        "GPT-4o-mini",
+        "GPT-4.1",
+        "o1/o3/o4",
+        "GPT-5",
+        "GPT-5.6",
+        "gpt-oss"
+      ],
+      "source": "offline:gpt-tokenizer + online:zen(gpt-5.6-luna) + online:openrouter(gpt-oss-20b)",
+      "verified": true,
+      "fp_ext_source": "online:gpt-5.6-luna",
+      "note": "thinkingmachines/inkling 实测 [38,14,14,59] 与本指纹全维恒定 -1，属同词表。",
+      "fp_rel": [
+        -25,
+        -25,
+        21,
+        -13
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "openai/cl100k",
+      "vendor": "OpenAI",
+      "label": "OpenAI cl100k_base",
+      "fp": [
+        57,
+        14,
+        93,
+        81,
+        64
+      ],
+      "candidates": [
+        "GPT-3.5-turbo",
+        "GPT-4",
+        "GPT-4-turbo",
+        "phi-4"
+      ],
+      "source": "offline:gpt-tokenizer + online:openrouter(phi-4)",
+      "note": "与 microsoft/phi-4 完全一致，不可区分",
+      "verified": true,
+      "fp_ext_source": "offline:openai/cl100k",
+      "fp_rel": [
+        -43,
+        36,
+        24,
+        7
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "openai/p50k",
+      "vendor": "OpenAI",
+      "label": "OpenAI p50k/r50k (GPT-3 时代)",
+      "fp": [
+        61,
+        19,
+        132,
+        81,
+        132
+      ],
+      "candidates": [
+        "text-davinci-003",
+        "code-davinci-002",
+        "GPT-3"
+      ],
+      "source": "offline:gpt-tokenizer",
+      "note": "p50k_base 与 r50k_base 在本探针集下不可区分",
+      "fp_ext_source": "offline:openai/p50k",
+      "fp_rel": [
+        -42,
+        71,
+        20,
+        71
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "anthropic/claude",
+      "vendor": "Anthropic",
+      "label": "Claude (Opus 4.8)",
+      "fp": [
+        43,
+        15,
+        32,
+        48,
+        53
+      ],
+      "candidates": [
+        "Claude Opus 4.8",
+        "Claude 4.x 同代"
+      ],
+      "source": "online:localhost:8787(opus48)，三协议 usage 一致 base=7/8",
+      "note": "以 opus48 为准。该端点上 opus48 三协议返回一致、base 稳定；同网关的 opus5/sonnet5 存在网关注入噪声（base 在 14/412 间跳变），其 [28,23,61,38] 不作为 Claude 基准",
+      "verified": true,
+      "fp_ext_source": "online:opus48(3-6轮零方差)",
+      "fp_rel": [
+        -28,
+        -11,
+        5,
+        10
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "unknown/opus5-variant",
+      "vendor": "?",
+      "label": "opus5/sonnet5 变体（来源待定）",
+      "fp": [
+        28,
+        23,
+        61,
+        38,
+        null
+      ],
+      "candidates": [
+        "opus5",
+        "sonnet5（网关标称）"
+      ],
+      "source": "online:workinone + localhost",
+      "note": "两个端点上可复现，但与 opus48 分词器不同（L∞=29）。Claude 同代应共享分词器，故此指纹疑非 Anthropic 原生，标为待定",
+      "verified": false,
+      "fp_rel": [
+        -5,
+        33,
+        10,
+        null
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "google/gemma3",
+      "vendor": "Google",
+      "label": "Gemma 3 (Gemini 近似)",
+      "fp": [
+        27,
+        40,
+        19,
+        22,
+        23
+      ],
+      "candidates": [
+        "Gemma-3-*",
+        "Gemini 1.5/2.x (近似)"
+      ],
+      "source": "offline:hf + online:openrouter",
+      "note": "Gemini 官方分词器不公开，此为 Gemma SentencePiece 近似，非精确",
+      "verified": true,
+      "fp_ext_source": "offline:google/gemma3",
+      "fp_rel": [
+        13,
+        -8,
+        -5,
+        -4
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "google/gemma2",
+      "vendor": "Google",
+      "label": "Gemma 2",
+      "fp": [
+        22,
+        40,
+        35,
+        32,
+        41
+      ],
+      "candidates": [
+        "Gemma-2-*"
+      ],
+      "source": "offline:hf",
+      "fp_ext_source": "offline:google/gemma2",
+      "fp_rel": [
+        18,
+        13,
+        10,
+        19
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "xai/grok4",
+      "vendor": "xAI",
+      "label": "Grok 4.x",
+      "fp": [
+        23,
+        15,
+        26,
+        37,
+        39
+      ],
+      "candidates": [
+        "Grok-4",
+        "Grok-4.5"
+      ],
+      "source": "online:zen(grok-4.5)",
+      "note": "emoji 维出现负差分(-2)，疑似上游对 ZWJ 序列做了预处理",
+      "verified": true,
+      "fp_ext_source": "online:grok-4.5",
+      "fp_rel": [
+        -8,
+        3,
+        14,
+        16
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "xai/grok1",
+      "vendor": "xAI",
+      "label": "Grok 1 (旧 SP)",
+      "fp": [
+        64,
+        41,
+        138,
+        88,
+        133
+      ],
+      "candidates": [
+        "Grok-1"
+      ],
+      "source": "offline:hf",
+      "fp_ext_source": "offline:xai/grok1",
+      "fp_rel": [
+        -23,
+        74,
+        24,
+        69
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "deepseek/v3",
+      "vendor": "DeepSeek",
+      "label": "DeepSeek V2/V3/R1/V4",
+      "fp": [
+        38,
+        14,
+        37,
+        64,
+        53
+      ],
+      "candidates": [
+        "DeepSeek-V2",
+        "DeepSeek-V3",
+        "DeepSeek-R1",
+        "DeepSeek-V4",
+        "stepfun/step-3.7-flash"
+      ],
+      "source": "official:api.deepseek.com(v4-flash/v4-pro) + offline:hf + online:zen + online:openrouter",
+      "note": "V2→V4 分词器未变，已由 DeepSeek 官方端点直连确证（api.deepseek.com 的 deepseek-v4-flash / v4-pro 三轮零抖动，相对指纹与本条逐位一致；官方绝对值约高 79 token，为其模板开销，差分后消除）。注意：OpenRouter 上 deepseek-v3.2-exp 的 SiliconFlow 部署实测为 [0,-11,24,7,23]，与官方不符，属该部署自身差异，不是 DeepSeek 词表；同一 provider 上的 deepseek-chat-v3.1 则与官方一致。stepfun/step-3.7-flash 实测与本指纹完全一致（疑似复用）",
+      "verified": true,
+      "fp_ext_source": "online:deepseek-v4-pro",
+      "fp_rel": [
+        -24,
+        -1,
+        26,
+        15
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "deepseek/coder",
+      "vendor": "DeepSeek",
+      "label": "DeepSeek Coder (旧)",
+      "fp": [
+        42,
+        40,
+        93,
+        87,
+        132
+      ],
+      "candidates": [
+        "deepseek-coder-*"
+      ],
+      "source": "offline:hf",
+      "fp_ext_source": "offline:deepseek/coder",
+      "fp_rel": [
+        -2,
+        51,
+        45,
+        90
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "qwen/legacy",
+      "vendor": "Alibaba",
+      "label": "Qwen 2 / 2.5 / 3 (开源系)",
+      "fp": [
+        21,
+        40,
+        49,
+        40,
+        52
+      ],
+      "candidates": [
+        "Qwen2-*",
+        "Qwen2.5-*",
+        "Qwen3-*",
+        "MiMo-v2.5",
+        "xiaomi/mimo-v2.5-pro"
+      ],
+      "source": "offline:hf + online:zen(mimo-v2.5) + online:openrouter",
+      "note": "小米 MiMo-v2.5 实测与 Qwen 完全一致（复用 Qwen 分词器）",
+      "verified": true,
+      "fp_ext_source": "online:mimo-v2.5",
+      "fp_rel": [
+        19,
+        28,
+        19,
+        31
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "qwen/max",
+      "vendor": "Alibaba",
+      "label": "Qwen 3.5+ Max/Plus (闭源系)",
+      "fp": [
+        35,
+        41,
+        27,
+        50,
+        46
+      ],
+      "candidates": [
+        "qwen3.5-plus",
+        "qwen3.6-plus",
+        "qwen3.7-plus",
+        "qwen3.7-max",
+        "qwen3.8-max",
+        "kwaipilot/kat-coder-pro-v2.5"
+      ],
+      "source": "online:zen",
+      "note": "闭源商用版与开源 Qwen 分词器不同，是独立指纹",
+      "verified": true,
+      "fp_ext_source": "online:qwen3.8-max",
+      "fp_rel": [
+        6,
+        -8,
+        15,
+        11
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "zhipu/glm4",
+      "vendor": "Zhipu",
+      "label": "GLM-4 / 4.5 / 4.6",
+      "fp": [
+        38,
+        25,
+        93,
+        81,
+        64
+      ],
+      "candidates": [
+        "GLM-4",
+        "GLM-4.5",
+        "GLM-4.5-Air",
+        "GLM-4.6"
+      ],
+      "source": "offline:hf + online:openrouter",
+      "verified": true,
+      "fp_ext_source": "offline:zhipu/glm4",
+      "fp_rel": [
+        -13,
+        55,
+        43,
+        26
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "zhipu/glm5",
+      "vendor": "Zhipu",
+      "label": "GLM-4.7+ / GLM-5.x",
+      "fp": [
+        38,
+        25,
+        49,
+        81,
+        44
+      ],
+      "candidates": [
+        "GLM-4.7",
+        "GLM-4.7-Flash",
+        "GLM-5",
+        "GLM-5.1",
+        "GLM-5.2",
+        "GLM-5.3"
+      ],
+      "source": "online:zen + online:openrouter",
+      "note": "智谱在 4.7 换了分词器，ka 维 93→49。stealth/ox-alpha 实测命中本指纹",
+      "verified": true,
+      "fp_ext_source": "online:glm-5.3",
+      "fp_rel": [
+        -13,
+        11,
+        43,
+        6
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "moonshot/k2",
+      "vendor": "Moonshot",
+      "label": "Kimi K2 / K3",
+      "fp": [
+        29,
+        14,
+        38,
+        45,
+        52
+      ],
+      "candidates": [
+        "Kimi-K2",
+        "Kimi-K2.5",
+        "Kimi-K2.6",
+        "Kimi-K3"
+      ],
+      "source": "online:zen + online:openrouter",
+      "note": "K2→K3 分词器未变",
+      "verified": true,
+      "fp_ext_source": "online:kimi-k3",
+      "fp_rel": [
+        -15,
+        9,
+        16,
+        23
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "minimax/all",
+      "vendor": "MiniMax",
+      "label": "MiniMax Text-01 / M2 / M2.5 / M2.7 / M3",
+      "fp": [
+        37,
+        14,
+        60,
+        81,
+        88
+      ],
+      "candidates": [
+        "MiniMax-Text-01",
+        "MiniMax-M2",
+        "MiniMax-M2.5",
+        "MiniMax-M2.7",
+        "MiniMax-M3"
+      ],
+      "source": "offline:hf + online:zen + online:openrouter",
+      "note": "M2.5/M2.7 实测各维恒 +1，为模板常数差异而非分词器差异，故合并为同一家族",
+      "tolerance": 1,
+      "verified": true,
+      "fp_ext_source": "online:minimax-m3",
+      "fp_rel": [
+        -23,
+        23,
+        44,
+        51
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "meta/llama3",
+      "vendor": "Meta",
+      "label": "Llama 3.x",
+      "fp": [
+        42,
+        14,
+        93,
+        81,
+        64
+      ],
+      "candidates": [
+        "Llama-3.1",
+        "Llama-3.2",
+        "Llama-3.3",
+        "Nemotron (Llama 基座)",
+        "nousresearch/hermes-4-70b"
+      ],
+      "source": "offline:hf + online:openrouter",
+      "note": "nvidia/Llama-3.1-Nemotron 与本指纹一致（同基座）",
+      "verified": true,
+      "fp_ext_source": "offline:meta/llama3",
+      "fp_rel": [
+        -28,
+        51,
+        39,
+        22
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "meta/llama4",
+      "vendor": "Meta",
+      "label": "Llama 4 / Muse (Spark·Glimmer)",
+      "fp": [
+        40,
+        14,
+        19,
+        27,
+        27
+      ],
+      "candidates": [
+        "Llama-4-Scout",
+        "Llama-4-Maverick",
+        "Muse Spark 1.1",
+        "Muse Spark 1.2",
+        "Muse Spark 1.2 Contributor",
+        "Muse Glimmer 30B"
+      ],
+      "source": "offline:hf + online:openrouter",
+      "verified": true,
+      "fp_ext_source": "offline:meta/llama4 + online:openrouter(muse-spark-1.2 via Meta, 11/11 吻合)",
+      "note": "Meta Muse 新系列沿用 Llama 4 词表：muse-spark-1.1 / 1.2 / 1.2-contributor 三者互相 11 维完全相同，且与本指纹（离线 HF 算出）11/11 维零误差，走 Meta 官方 provider 实测。muse-glimmer-30b 走 Together 时 ja/si 各 +1，属 provider 噪声非词表差异。注意 Muse Spark 上下文 1M，与 Llama 4 Maverick 同规格。",
+      "tolerance": 1,
+      "fp_rel": [
+        -26,
+        -21,
+        -13,
+        -13
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "meta/llama2",
+      "vendor": "Meta",
+      "label": "Llama 2 (旧 SP)",
+      "fp": [
+        64,
+        41,
+        52,
+        88,
+        89
+      ],
+      "candidates": [
+        "Llama-2-*",
+        "Phi-3.5",
+        "CodeLlama"
+      ],
+      "source": "offline:hf",
+      "note": "与 microsoft/Phi-3.5 完全一致（同 SP 词表）",
+      "fp_ext_source": "offline:meta/llama2",
+      "fp_rel": [
+        -23,
+        -12,
+        24,
+        25
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "mistral/tekken",
+      "vendor": "Mistral",
+      "label": "Mistral Tekken (Nemo/Small3)",
+      "fp": [
+        42,
+        40,
+        19,
+        81,
+        130
+      ],
+      "candidates": [
+        "Mistral-Nemo",
+        "Mistral-Small-2501+",
+        "Nemotron-3-nano",
+        "nvidia/nemotron-3-ultra-550b"
+      ],
+      "source": "offline:hf + online:openrouter",
+      "note": "nvidia/nemotron-3-nano-30b 实测与本指纹完全一致（疑似复用）",
+      "verified": true,
+      "fp_ext_source": "offline:mistral/nemo",
+      "fp_rel": [
+        -2,
+        -23,
+        39,
+        88
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "mistral/v3",
+      "vendor": "Mistral",
+      "label": "Mistral v0.3 (旧 SP)",
+      "fp": [
+        64,
+        41,
+        50,
+        70,
+        55
+      ],
+      "candidates": [
+        "Mistral-7B-v0.3",
+        "Mixtral",
+        "OpenChat-3.5"
+      ],
+      "source": "offline:hf",
+      "note": "与 openchat-3.5 完全一致",
+      "fp_ext_source": "offline:mistral/v3",
+      "fp_rel": [
+        -23,
+        -14,
+        6,
+        -9
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "tencent/hunyuan",
+      "vendor": "Tencent",
+      "label": "Hunyuan (官方开源)",
+      "fp": [
+        26,
+        40,
+        93,
+        81,
+        64
+      ],
+      "candidates": [
+        "Hunyuan-A13B",
+        "混元开源系"
+      ],
+      "source": "offline:hf + online:openrouter",
+      "fp_ext_source": "offline:tencent/hunyuan",
+      "verified": true,
+      "note": "OpenRouter tencent/hunyuan-a13b-instruct (SiliconFlow) 实测 [26,40,93,81] 与离线指纹逐位吻合，已线上确认。",
+      "fp_rel": [
+        14,
+        67,
+        55,
+        38
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "tencent/hy3",
+      "vendor": "Tencent",
+      "label": "Hunyuan Hy3 系",
+      "fp": [
+        38,
+        14,
+        42,
+        64,
+        64
+      ],
+      "candidates": [
+        "Tencent Hy3",
+        "Tencent Hy3-preview",
+        "hy3 (opencode zen)"
+      ],
+      "source": "online:openrouter+zen",
+      "note": "OpenRouter tencent/hy3 官方署名确认。7 个 provider（GMICloud/Baidu/Tencent/DeepInfra/Novita/Phala/AtlasCloud，含腾讯自家）实测前4维与ext维全部一致，指纹稳定。与腾讯开源 Hunyuan-A13B [26,40,93,81] 完全不同——Hy3 是闭源新一代，换了分词器。与 DeepSeek 前4维3维相同但ext维差11（emoji+9 si+7），非同源。km 维已用库原文在 3 个 provider 各 4 次复测确认为 64。",
+      "verified": true,
+      "fp_ext_source": "online:tencent/hy3(Tencent/GMICloud/Novita 各4次全一致)",
+      "fp_rel": [
+        -24,
+        4,
+        26,
+        26
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "meituan/longcat",
+      "vendor": "Meituan",
+      "label": "LongCat 2.0",
+      "fp": [
+        36,
+        40,
+        71,
+        81,
+        88
+      ],
+      "candidates": [
+        "LongCat-2.0"
+      ],
+      "source": "online:zen",
+      "verified": true,
+      "fp_ext_source": "online:longcat-2.0",
+      "fp_rel": [
+        4,
+        35,
+        45,
+        52
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "baidu/ernie",
+      "vendor": "Baidu",
+      "label": "ERNIE 4.5",
+      "fp": [
+        56,
+        40,
+        26,
+        39,
+        37
+      ],
+      "candidates": [
+        "ERNIE-4.5-*"
+      ],
+      "source": "offline:hf",
+      "fp_ext_source": "offline:baidu/ernie",
+      "fp_rel": [
+        -16,
+        -30,
+        -17,
+        -19
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "yi/y15",
+      "vendor": "01.AI",
+      "label": "Yi 1.5",
+      "fp": [
+        56,
+        40,
+        137,
+        87,
+        132
+      ],
+      "candidates": [
+        "Yi-1.5-*"
+      ],
+      "source": "offline:hf",
+      "fp_ext_source": "offline:yi/y15",
+      "fp_rel": [
+        -16,
+        81,
+        31,
+        76
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "ibm/granite3",
+      "vendor": "IBM",
+      "label": "Granite 3.x",
+      "fp": [
+        42,
+        40,
+        59,
+        81,
+        88
+      ],
+      "candidates": [
+        "granite-3.1-*"
+      ],
+      "source": "offline:hf",
+      "fp_ext_source": "offline:ibm/granite3",
+      "fp_rel": [
+        -2,
+        17,
+        39,
+        46
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "tii/falcon3",
+      "vendor": "TII",
+      "label": "Falcon 3",
+      "fp": [
+        48,
+        40,
+        93,
+        64,
+        99
+      ],
+      "candidates": [
+        "Falcon3-*"
+      ],
+      "source": "offline:hf",
+      "fp_ext_source": "offline:falcon/f3",
+      "fp_rel": [
+        -8,
+        45,
+        16,
+        51
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "openbmb/minicpm",
+      "vendor": "OpenBMB",
+      "label": "MiniCPM 3",
+      "fp": [
+        47,
+        41,
+        134,
+        88,
+        133
+      ],
+      "candidates": [
+        "MiniCPM3-*"
+      ],
+      "source": "offline:hf",
+      "fp_ext_source": "offline:openbmb/minicpm",
+      "fp_rel": [
+        -6,
+        87,
+        41,
+        86
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "stabilityai/sl2",
+      "vendor": "StabilityAI",
+      "label": "StableLM 2",
+      "fp": [
+        57,
+        40,
+        93,
+        81,
+        64
+      ],
+      "candidates": [
+        "stablelm-2-*"
+      ],
+      "source": "offline:hf",
+      "fp_ext_source": "offline:stabilityai/sl2",
+      "fp_rel": [
+        -17,
+        36,
+        24,
+        7
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "bytedance/seed",
+      "vendor": "ByteDance",
+      "label": "Doubao / Seed 1.6–2.1",
+      "fp": [
+        27,
+        40,
+        22,
+        40,
+        31
+      ],
+      "candidates": [
+        "Doubao (豆包)",
+        "Seed 2.1 Turbo",
+        "Seed 2.0 Lite/Mini/Code",
+        "Seed 1.6 / 1.6 Flash"
+      ],
+      "source": "online:openrouter",
+      "note": "seed-1.6 / seed-2.0-lite / seed-2.0-code / seed-2-1-turbo 四个模型 11 维逐位完全一致（base 分别 82/50/32/47，差分已消除模板差异），Seed 1.6→2.1 未换分词器。豆包 (Doubao) 是 Seed 系的消费端品牌，共用同一词表。最近邻 Qwen Max 距离 L∞=10，可安全区分。",
+      "verified": true,
+      "fp_ext_source": "online:openrouter(4 模型交叉一致)",
+      "fp_rel": [
+        13,
+        -5,
+        13,
+        4
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "amazon/nova",
+      "vendor": "Amazon",
+      "label": "Nova (Pro/Premier/Lite)",
+      "fp": [
+        62,
+        41,
+        38,
+        62,
+        53
+      ],
+      "candidates": [
+        "Nova Pro",
+        "Nova Premier",
+        "Nova Lite",
+        "Nova Micro"
+      ],
+      "source": "online:openrouter",
+      "note": "nova-pro-v1 与 nova-premier-v1 全 11 维恒定偏移 +1（模板差异非分词器差异），已合并为同族，以 nova-pro 为基准。",
+      "verified": true,
+      "tolerance": 1,
+      "fp_ext_source": "online:openrouter(nova-pro-v1)",
+      "fp_rel": [
+        -21,
+        -24,
+        0,
+        -9
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "upstage/solar",
+      "vendor": "Upstage",
+      "label": "Solar Pro 4",
+      "fp": [
+        41,
+        40,
+        58,
+        44,
+        88
+      ],
+      "candidates": [
+        "Solar Pro 4",
+        "Solar Pro 3"
+      ],
+      "source": "online:openrouter",
+      "note": "韩国 Upstage。最近邻距离 L∞=17，独立词表。",
+      "verified": true,
+      "fp_ext_source": "online:openrouter(solar-pro4)",
+      "fp_rel": [
+        -1,
+        17,
+        3,
+        47
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    },
+    {
+      "id": "reka/flash3",
+      "vendor": "Reka AI",
+      "label": "Reka Flash 3",
+      "fp": [
+        58,
+        17,
+        94,
+        82,
+        82
+      ],
+      "candidates": [
+        "Reka Flash 3",
+        "Reka Edge"
+      ],
+      "source": "online:openrouter",
+      "note": "与 cl100k 前4维仅差3但非恒定偏移（digits+3 km+18），是独立词表，疑似在 cl100k 基础上扩充。",
+      "verified": true,
+      "fp_ext_source": "online:openrouter(reka-flash-3)",
+      "fp_rel": [
+        -41,
+        36,
+        24,
+        24
+      ],
+      "probe_order": [
+        "zh_rare",
+        "digits",
+        "ka",
+        "am",
+        "km"
+      ]
+    }
+  ],
+  "calibration": {
+    "probe_order": [
+      "zh_rare",
+      "digits",
+      "ka",
+      "am",
+      "km"
+    ],
+    "dims": 5,
+    "relative_dof": 4,
+    "min_pairwise_linf": 7,
+    "closest_pair": [
+      "xai/grok4",
+      "moonshot/k2"
+    ],
+    "families_full": 34
+  }
+}
