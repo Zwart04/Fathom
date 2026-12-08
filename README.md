@@ -2,7 +2,7 @@
 
 Apakah jawaban endpoint LLM konsisten dengan model yang dijanjikan? Fathom membandingkan perilaku API, fitur model, dan sidik tokenizer, lalu menampilkan bukti per pemeriksaan. Berjalan lokal sebagai **Web UI atau CLI**, tanpa paket Python tambahan.
 
-![Panel pemeriksaan Fathom: daftar model di kiri, bukti per probe di kanan](screenshots/fathom.png)
+![Panel pemeriksaan Fathom: daftar model di kiri, bukti per probe di kanan](docs/screenshots/fathom.png)
 
 *Contoh pemeriksaan dari antarmuka Fathom dengan endpoint simulasi lokal, bukan hasil pengujian vendor produksi.*
 
@@ -18,21 +18,23 @@ cd Fathom
 python3 app.py
 ```
 
-Buka **<http://127.0.0.1:8765>**. Di Windows, gunakan `py app.py`. Tanpa Git, unduh ZIP melalui **Code → Download ZIP**. Hentikan server dengan `Ctrl+C`.
+Buka **<http://127.0.0.1:8765>**. Hentikan server dengan `Ctrl+C`.
+
+**Windows:** pasang Python, buka PowerShell di folder proyek, lalu jalankan `py app.py`. **Tanpa Git:** buka **Code → Download ZIP**, ekstrak, lalu jalankan perintah Python dari folder yang berisi `app.py`. Repo privat memerlukan akun yang punya akses, termasuk untuk mengunduh ZIP.
 
 1. Isi URL endpoint dan kunci API. Gunakan HTTPS untuk endpoint nonlokal. Pilih **Deteksi otomatis** kecuali kamu perlu menguji satu protokol tertentu. Tekan **Gunakan koneksi**.
 2. Pilih satu model dari daftar untuk percobaan pertama. Jika daftar gagal dimuat, ketik ID model secara manual.
 3. Mulai pemeriksaan. Panel hasil memperlihatkan probe yang sedang berjalan, percobaan ulang, bukti, serta ringkasan. Pemeriksaan mengirim beberapa permintaan dan **dapat memakai kuota berbayar**, termasuk token gambar, caching, atau reasoning jika didukung.
 4. Baca probe yang gagal atau dilewati sebelum membandingkan endpoint. Riwayat lokal memudahkan pemeriksaan ulang.
 
-<details>
-<summary>Lihat dialog koneksi dan tema gelap</summary>
+## Galeri fitur
 
-![Dialog untuk menghubungkan endpoint](screenshots/setup.png)
-
-![Fathom dalam tema gelap](screenshots/fathom-dark.png)
-
-</details>
+| Alur | Tangkapan |
+| --- | --- |
+| Koneksi dan pemilihan model | [Dialog koneksi](docs/screenshots/setup.png) · [Pencarian dan tambah ID manual](docs/screenshots/models.png) |
+| Hasil pemeriksaan | [Tanpa kontradiksi kuat](docs/screenshots/fathom.png) · [Indikasi ketidakcocokan](docs/screenshots/mismatch.png) |
+| Riwayat lokal | [Riwayat endpoint dan model](docs/screenshots/history.png) |
+| Tampilan | [Tema gelap](docs/screenshots/fathom-dark.png) · [Layout ponsel dan UI Inggris](docs/screenshots/mobile.png) |
 
 ## Membaca hasil
 
@@ -60,6 +62,19 @@ unset FATHOM_API_KEY
 
 `--protocol openai` atau `--protocol anthropic` membatasi protokol. `--check` menulis JSON ke stdout: kode keluar `0` untuk `NO CONTRADICTION`, `1` untuk hasil lain, `2` untuk input yang ditolak. `--baseline` merekam pengukuran pembanding ke `baseline.json` lokal.
 
+## Validasi di endpoint resmi
+
+Belum ada angka akurasi produksi. Untuk mengukur perilaku pada endpoint resmi, mulai dari koneksi langsung ke vendor dan satu model yang tersedia di akunmu:
+
+| Vendor | Base URL | Protokol |
+| --- | --- | --- |
+| [OpenAI](https://platform.openai.com/docs/api-reference/chat) | `https://api.openai.com/v1` | `openai` |
+| [Anthropic](https://docs.anthropic.com/en/api/messages) | `https://api.anthropic.com` | `anthropic` |
+
+1. Isi kunci vendor melalui UI lokal atau `FATHOM_API_KEY` seperti contoh CLI. Jangan taruh kunci di URL atau file hasil.
+2. Jalankan `--models` (atau **Muat model**), pilih ID native vendor, lalu jalankan `--check` dengan protokol di atas. Probe dapat memakai kuota. Catat model, tanggal, vonis, dan alasan per probe; pisahkan `INCONCLUSIVE` dari hasil yang menentukan.
+3. Ulangi pada model dan provider lain. Endpoint resmi mengukur seberapa sering Fathom menandai model resmi secara keliru. Untuk mengukur kemampuan menemukan ketidakcocokan, perlu kontrol pembanding dengan label dan backend yang diketahui berbeda. Satu hasil bersih tidak cukup untuk menyatakan angka akurasi.
+
 ## Database model dan batas akurasi
 
 | Rujukan | Yang dipakai | Yang tidak bisa dibuktikan |
@@ -85,3 +100,7 @@ python3 -m unittest test_local_api
 ```
 
 Self-test memakai endpoint simulasi lokal, tanpa kunci vendor. Ini menguji logika hasil, bukan mengukur akurasi pada provider produksi. Lihat [catatan desain](DESIGN.md) untuk keputusan UI. Logo provider berasal dari [models.dev](https://github.com/anomalyco/models.dev) dan [Simple Icons](https://github.com/simple-icons/simple-icons); merek tetap milik pemiliknya.
+
+Sumber halaman panduan statis ada di [`docs/`](docs/index.html). Untuk pratinjau lokal, jalankan `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` lalu buka <http://127.0.0.1:8000>. Halaman ini tidak menjalankan probe atau menerima API key.
+
+Untuk menerbitkan panduan, pilih **Settings → Pages → Deploy from a branch → `main` → `/docs`**. GitHub Pages pada repo privat membutuhkan paket yang mendukungnya.

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panduan Fathom: periksa perilaku endpoint LLM secara lokal, lihat bukti per probe, dan pahami batas hasilnya.">
+  <title>Fathom · Periksa endpoint LLM</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="logo.svg" width="32" height="32" alt=""> Fathom</a>
+    <nav aria-label="Navigasi"><a href="#pasang">Pasang</a> <a href="#galeri">Galeri</a> <a href="https://github.com/Zwart04/Fathom">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Web UI lokal &amp; CLI Python</p>
+      <h1>Periksa klaim model.<br>Baca buktinya.</h1>
+      <p>Fathom menguji perilaku endpoint kompatibel OpenAI atau Anthropic. Lihat hasil per probe, termasuk bentuk respons, function calling, dan kecocokan keluarga tokenizer.</p>
+      <a class="button" href="#pasang">Mulai pemasangan</a>
+      <p class="note">Halaman ini dokumentasi statis, bukan aplikasi Fathom. Jangan masukkan API key di sini.</p>
+    </section>
+    <img class="preview" src="screenshots/fathom.png" width="1440" height="1120" alt="Daftar model di kiri, rincian probe dan hasil di kanan">
+    <section id="pasang">
+      <h2>Pasang dan jalankan</h2>
+      <ol>
+        <li>Pasang <a href="https://www.python.org/downloads/">Python 3.9 atau lebih baru</a>.</li>
+        <li>Klon repo atau unduh <a href="https://github.com/Zwart04/Fathom/archive/refs/heads/main.zip">ZIP kode sumber</a> dan ekstrak.</li>
+      </ol>
+      <pre><code>git clone https://github.com/Zwart04/Fathom.git
+cd Fathom
+python3 app.py</code></pre>
+      <p>Kalau memakai ZIP, buka terminal di folder hasil ekstrak dan jalankan baris terakhir. Di Windows, gunakan <code>py app.py</code>. Buka <a href="http://127.0.0.1:8765">127.0.0.1:8765</a>.</p>
+      <p>Pilih <strong>Gunakan koneksi</strong> setelah memasukkan endpoint HTTPS dan API key. Pilih model, tekan <strong>Cek model</strong>, lalu baca probe yang gagal atau dilewati. Pengujian dapat memakai kuota berbayar.</p>
+      <p><a href="https://github.com/Zwart04/Fathom#cli">Panduan CLI</a> · <a href="https://github.com/Zwart04/Fathom#validasi-di-endpoint-resmi">Panduan validasi vendor</a></p>
+    </section>
+    <section id="galeri">
+      <h2>Galeri fitur</h2>
+      <p>Tangkapan asli aplikasi dengan endpoint simulasi lokal. Bukan pengukuran di server vendor.</p>
+      <div class="gallery">
+        <figure><a href="screenshots/setup.png"><img loading="lazy" src="screenshots/setup.png" alt="Dialog URL endpoint, API key, dan pilihan protokol"></a><figcaption>Pengaturan koneksi: API key tidak disimpan.</figcaption></figure>
+        <figure><a href="screenshots/models.png"><img loading="lazy" src="screenshots/models.png" alt="Panel model dengan pencarian dan input ID manual"></a><figcaption>Pencarian dan pemilihan model, termasuk ID manual.</figcaption></figure>
+        <figure><a href="screenshots/history.png"><img loading="lazy" src="screenshots/history.png" alt="Dialog riwayat endpoint dan pemeriksaan"></a><figcaption>Riwayat tersimpan di memori server lokal.</figcaption></figure>
+        <figure><a href="screenshots/mismatch.png"><img loading="lazy" src="screenshots/mismatch.png" alt="Hasil konflik protokol dengan detail probe yang gagal"></a><figcaption>Indikasi ketidakcocokan, dengan bukti per probe.</figcaption></figure>
+        <figure><a href="screenshots/fathom-dark.png"><img loading="lazy" src="screenshots/fathom-dark.png" alt="Panel hasil dalam tema gelap"></a><figcaption>Tema gelap untuk ruang kerja yang sama.</figcaption></figure>
+        <figure><a href="screenshots/mobile.png"><img class="mobile" loading="lazy" src="screenshots/mobile.png" alt="Tata letak satu kolom Fathom pada lebar ponsel"></a><figcaption>Tata letak responsif dan pilihan bahasa Indonesia/Inggris.</figcaption></figure>
+      </div>
+    </section>
+    <section id="batas">
+      <h2>Apa yang bisa disimpulkan?</h2>
+      <p><strong>Tidak ada kontradiksi kuat bukan bukti identitas.</strong> Beberapa model berbagi tokenizer. Gateway juga bisa menulis ulang header, nama model, atau struktur jawaban. Baca hasil dalam konteks endpoint dan fitur yang benar-benar ikut diuji.</p>
+    </section>
+  </main>
+  <footer><a href="https://github.com/Zwart04/Fathom">Fathom di GitHub</a> · <a href="https://github.com/Zwart04/Fathom/blob/main/THIRD_PARTY_NOTICES.txt">Atribusi data dan logo</a></footer>
+</div>
+</body>
+</html>
