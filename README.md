@@ -2,6 +2,8 @@
 
 Apakah jawaban endpoint LLM konsisten dengan model yang dijanjikan? Fathom membandingkan perilaku API, fitur model, dan sidik tokenizer, lalu menampilkan bukti per pemeriksaan. Berjalan lokal sebagai **Web UI atau CLI**, tanpa paket Python tambahan.
 
+[Panduan pemasangan dan galeri fitur](https://zwart04.github.io/Fathom/) · [Unduh ZIP](https://github.com/Zwart04/Fathom/archive/refs/heads/main.zip)
+
 ![Panel pemeriksaan Fathom: daftar model di kiri, bukti per probe di kanan](docs/screenshots/fathom.png)
 
 *Contoh pemeriksaan dari antarmuka Fathom dengan endpoint simulasi lokal, bukan hasil pengujian vendor produksi.*
@@ -20,7 +22,7 @@ python3 app.py
 
 Buka **<http://127.0.0.1:8765>**. Hentikan server dengan `Ctrl+C`.
 
-**Windows:** pasang Python, buka PowerShell di folder proyek, lalu jalankan `py app.py`. **Tanpa Git:** buka **Code → Download ZIP**, ekstrak, lalu jalankan perintah Python dari folder yang berisi `app.py`. Repo privat memerlukan akun yang punya akses, termasuk untuk mengunduh ZIP.
+**Windows:** pasang Python, buka PowerShell di folder proyek, lalu jalankan `py app.py`. **Tanpa Git:** [unduh ZIP](https://github.com/Zwart04/Fathom/archive/refs/heads/main.zip), ekstrak, lalu jalankan perintah Python dari folder yang berisi `app.py`.
 
 1. Isi URL endpoint dan kunci API. Gunakan HTTPS untuk endpoint nonlokal. Pilih **Deteksi otomatis** kecuali kamu perlu menguji satu protokol tertentu. Tekan **Gunakan koneksi**.
 2. Pilih satu model dari daftar untuk percobaan pertama. Jika daftar gagal dimuat, ketik ID model secara manual.
